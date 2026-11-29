@@ -25,8 +25,7 @@ fn download(metallicity_index: usize) -> Result<(), ParsecAccessError> {
     let data_dir = get_data_dir()?;
     let data_dir = data_dir
         .to_str()
-        .ok_or(ParsecAccessError::Io(std::io::Error::new(
-            std::io::ErrorKind::Other,
+        .ok_or(ParsecAccessError::Io(std::io::Error::other(
             "Could not convert data dir to string",
         )))?;
     let archive_name = METALLICITY_ARCHIVES[metallicity_index];
@@ -85,8 +84,7 @@ fn clean_up_old_data_dirs() -> Result<(), ParsecAccessError> {
     let data_dir = get_data_dir()?;
     let data_dir_str = data_dir
         .to_str()
-        .ok_or(ParsecAccessError::Io(std::io::Error::new(
-            std::io::ErrorKind::Other,
+        .ok_or(ParsecAccessError::Io(std::io::Error::other(
             "Could not convert data dir to string",
         )))?;
     let parts: Vec<&str> = data_dir_str.split('_').collect();
