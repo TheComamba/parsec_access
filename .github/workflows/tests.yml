@@ -28,6 +28,6 @@ jobs:
         run: |
           cargo test --release -- --nocapture
 
-      - uses: clechasseur/rs-cargo@v5.1.2
+      - uses: clechasseur/rs-cargo@v5.1.3
         with:
           command: clippy
